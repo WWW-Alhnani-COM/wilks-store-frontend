@@ -11,7 +11,7 @@ const products = [
 {id:8,name:'سوار اللؤلؤ',category:'أساور',price:62,image:'https://images.unsplash.com/photo-1611652022419-a9419f74343d?q=85&w=700&auto=format&fit=crop'}
 ];
 export default function Home(){
- const [category,setCategory]=useState('الكل'); const [cart,setCart]=useState<number[]>([]); const [cartOpen,setCartOpen]=useState(false); const [slideIndex,setSlideIndex]=useState(0);
+ const [category,setCategory]=useState('الكل'); const [cart,setCart]=useState<number[]>([]); const [cartOpen,setCartOpen]=useState(false); const [slideIndex,setSlideIndex]=useState(0); const [videoIndex,setVideoIndex]=useState(0);
  const shown=useMemo(()=>category==='الكل'?products:products.filter(p=>p.category===category),[category]);
  const add=(id:number)=>setCart(v=>[...v,id]);
  return <main>
@@ -24,18 +24,19 @@ export default function Home(){
   <section id="home" className="hero"><div className="container"><div style={{maxWidth:570}}><p style={{letterSpacing:3,fontSize:12}}>WILKS STORE — ACCESSORIES</p><h1 style={{fontSize:'clamp(38px,6vw,68px)',lineHeight:1.35,margin:'18px 0'}}><span className="serif" style={{fontWeight:400}}>Elegance</span><br/>تفاصيل صغيرة…<br/>تصنع فرقاً كبيراً</h1><p style={{lineHeight:2,color:'#f4e9e7',maxWidth:440}}>اختاري القطعة التي تشبهك، واكملي أناقتك بلمسات صُممت لتليق بك.</p><div style={{display:'flex',gap:12,marginTop:28}}><a className="primary" href="#shop">تسوقي المجموعة</a><a className="outline" href="#about">اكتشفي WILKS</a></div></div></div></section>
   
   
-  <section className="showcase-section" aria-label="عروض WILKS">
+  <section className="showcase-section" aria-label="فيديوهات المجوهرات">
    <div className="container">
-    <div className="showcase-card" style={{backgroundImage:`linear-gradient(90deg,rgba(37,10,20,.08),rgba(37,10,20,.78)),url(${products[slideIndex].image})`}}>
-     <div className="showcase-copy">
-      <span className="showcase-kicker">WILKS EXCLUSIVE</span>
-      <h2>{products[slideIndex].name}</h2>
-      <p>تفاصيل أنيقة تضيف لمسة مختلفة لإطلالتك.</p>
-      <a className="primary" href="#shop">اكتشفي القطعة · {products[slideIndex].price} ر.س</a>
-     </div>
-     <button className="showcase-arrow showcase-next" aria-label="الشريحة التالية" onClick={()=>setSlideIndex(i=>(i+1)%products.length)}>‹</button>
-     <button className="showcase-arrow showcase-prev" aria-label="الشريحة السابقة" onClick={()=>setSlideIndex(i=>(i-1+products.length)%products.length)}>›</button>
-     <div className="showcase-dots">{products.slice(0,4).map((_,i)=><button key={i} aria-label={`انتقل إلى الشريحة ${i+1}`} aria-current={slideIndex===i?'true':undefined} className={slideIndex===i?'active':''} onClick={()=>setSlideIndex(i)}/>)}</div>
+    <div className="jewelry-video-card">
+     <iframe
+      key={videoIndex}
+      src={videoIndex===0 ? "https://www.youtube-nocookie.com/embed/yI1nreIjuqA?autoplay=1&mute=1&loop=1&playlist=yI1nreIjuqA&controls=0&modestbranding=1&rel=0" : "https://www.youtube-nocookie.com/embed/qvIR2orv7jo?autoplay=1&mute=1&loop=1&playlist=qvIR2orv7jo&controls=0&modestbranding=1&rel=0"}
+      title="فيديو عرض المجوهرات"
+      allow="autoplay; encrypted-media; picture-in-picture"
+      referrerPolicy="strict-origin-when-cross-origin"
+      allowFullScreen
+     />
+     <button className="showcase-arrow showcase-next" aria-label="الفيديو التالي" onClick={()=>setVideoIndex(i=>(i+1)%2)}>‹</button>
+     <button className="showcase-arrow showcase-prev" aria-label="الفيديو السابق" onClick={()=>setVideoIndex(i=>(i-1+2)%2)}>›</button>
     </div>
    </div>
   </section>
