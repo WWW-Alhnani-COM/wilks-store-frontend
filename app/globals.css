@@ -67,3 +67,7 @@
 .jewelry-video-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .jewelry-video-play{position:relative;z-index:1;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;padding-left:5px;background:rgba(53,16,29,.82);border:1px solid var(--gold);color:#fff;font-size:24px;box-shadow:0 4px 22px #0005}
 .jewelry-video-cover:hover .jewelry-video-play{background:var(--burgundy);transform:scale(1.06)}
+
+/* Category thumbnails */
+.category{overflow:hidden;padding:0}
+.category img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
