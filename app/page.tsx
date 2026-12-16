@@ -11,7 +11,7 @@ const products = [
 {id:8,name:'سوار اللؤلؤ',category:'أساور',price:62,image:'https://images.unsplash.com/photo-1611652022419-a9419f74343d?q=85&w=700&auto=format&fit=crop'}
 ];
 export default function Home(){
- const [category,setCategory]=useState('الكل'); const [cart,setCart]=useState<number[]>([]); const [cartOpen,setCartOpen]=useState(false); const [slideIndex,setSlideIndex]=useState(0); const [videoIndex,setVideoIndex]=useState(0);
+ const [category,setCategory]=useState('الكل'); const [cart,setCart]=useState<number[]>([]); const [cartOpen,setCartOpen]=useState(false); const [slideIndex,setSlideIndex]=useState(0); const [videoIndex,setVideoIndex]=useState(0); const [videoStarted,setVideoStarted]=useState(false);
  const shown=useMemo(()=>category==='الكل'?products:products.filter(p=>p.category===category),[category]);
  const add=(id:number)=>setCart(v=>[...v,id]);
  return <main>
@@ -28,14 +28,17 @@ export default function Home(){
    <div className="container">
     <div className="jewelry-video-title">WILKS STORE</div>
     <div className="jewelry-video-card">
-     <iframe
+     {videoStarted ? <iframe
       key={videoIndex}
       src={videoIndex===0 ? "https://www.youtube-nocookie.com/embed/yI1nreIjuqA?autoplay=1&mute=1&loop=1&playlist=yI1nreIjuqA&controls=0&modestbranding=1&rel=0" : "https://www.youtube-nocookie.com/embed/qvIR2orv7jo?autoplay=1&mute=1&loop=1&playlist=qvIR2orv7jo&controls=0&modestbranding=1&rel=0"}
       title="فيديو عرض المجوهرات"
       allow="autoplay; encrypted-media; picture-in-picture"
       referrerPolicy="strict-origin-when-cross-origin"
       allowFullScreen
-     />
+     /> : <button className="jewelry-video-cover" onClick={()=>setVideoStarted(true)} aria-label="تشغيل فيديو المجوهرات">
+      <img src="/images/Wilks-store-video-cover.jpg" alt="WILKS STORE - غلاف فيديو المجوهرات"/>
+      <span className="jewelry-video-play" aria-hidden="true">▶</span>
+     </button>}
      <button className="showcase-arrow showcase-next" aria-label="الفيديو التالي" onClick={()=>setVideoIndex(i=>(i+1)%2)}>‹</button>
      <button className="showcase-arrow showcase-prev" aria-label="الفيديو السابق" onClick={()=>setVideoIndex(i=>(i-1+2)%2)}>›</button>
     </div>
