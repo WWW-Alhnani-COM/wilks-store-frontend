@@ -57,3 +57,7 @@
 @media(max-width:480px){
   .jewelry-video-card{aspect-ratio:16/9;min-height:0}
 }
+
+
+/* Store name displayed above the jewelry video */
+.jewelry-video-title{color:var(--burgundy);font-size:clamp(18px,2.5vw,25px);font-weight:700;letter-spacing:3px;text-align:center;margin:0 auto 14px;text-transform:uppercase}
