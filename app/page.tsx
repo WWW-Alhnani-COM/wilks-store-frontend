@@ -11,7 +11,7 @@ const products = [
 {id:8,name:'سوار اللؤلؤ',category:'أساور',price:62,image:'https://images.unsplash.com/photo-1611652022419-a9419f74343d?q=85&w=700&auto=format&fit=crop'}
 ];
 export default function Home(){
- const [category,setCategory]=useState('الكل'); const [cart,setCart]=useState<number[]>([]); const [cartOpen,setCartOpen]=useState(false);
+ const [category,setCategory]=useState('الكل'); const [cart,setCart]=useState<number[]>([]); const [cartOpen,setCartOpen]=useState(false); const [slideIndex,setSlideIndex]=useState(0);
  const shown=useMemo(()=>category==='الكل'?products:products.filter(p=>p.category===category),[category]);
  const add=(id:number)=>setCart(v=>[...v,id]);
  return <main>
@@ -24,6 +24,21 @@ export default function Home(){
   <section id="home" className="hero"><div className="container"><div style={{maxWidth:570}}><p style={{letterSpacing:3,fontSize:12}}>WILKS STORE — ACCESSORIES</p><h1 style={{fontSize:'clamp(38px,6vw,68px)',lineHeight:1.35,margin:'18px 0'}}><span className="serif" style={{fontWeight:400}}>Elegance</span><br/>تفاصيل صغيرة…<br/>تصنع فرقاً كبيراً</h1><p style={{lineHeight:2,color:'#f4e9e7',maxWidth:440}}>اختاري القطعة التي تشبهك، واكملي أناقتك بلمسات صُممت لتليق بك.</p><div style={{display:'flex',gap:12,marginTop:28}}><a className="primary" href="#shop">تسوقي المجموعة</a><a className="outline" href="#about">اكتشفي WILKS</a></div></div></div></section>
   
   
+  <section className="showcase-section" aria-label="عروض WILKS">
+   <div className="container">
+    <div className="showcase-card" style={{backgroundImage:`linear-gradient(90deg,rgba(37,10,20,.08),rgba(37,10,20,.78)),url(${products[slideIndex].image})`}}>
+     <div className="showcase-copy">
+      <span className="showcase-kicker">WILKS EXCLUSIVE</span>
+      <h2>{products[slideIndex].name}</h2>
+      <p>تفاصيل أنيقة تضيف لمسة مختلفة لإطلالتك.</p>
+      <a className="primary" href="#shop">اكتشفي القطعة · {products[slideIndex].price} ر.س</a>
+     </div>
+     <button className="showcase-arrow showcase-next" aria-label="الشريحة التالية" onClick={()=>setSlideIndex(i=>(i+1)%products.length)}>‹</button>
+     <button className="showcase-arrow showcase-prev" aria-label="الشريحة السابقة" onClick={()=>setSlideIndex(i=>(i-1+products.length)%products.length)}>›</button>
+     <div className="showcase-dots">{products.slice(0,4).map((_,i)=><button key={i} aria-label={`انتقل إلى الشريحة ${i+1}`} aria-current={slideIndex===i?'true':undefined} className={slideIndex===i?'active':''} onClick={()=>setSlideIndex(i)}/>)}</div>
+    </div>
+   </div>
+  </section>
   <section className="section"><div className="container" style={{textAlign:'center'}}><p className="muted" style={{fontSize:12,letterSpacing:2}}>اختاري أسلوبك</p><h2 style={{fontSize:30,margin:'10px 0 35px'}}>تسوقي حسب التصنيف</h2><div style={{display:'flex',justifyContent:'center',gap:35,flexWrap:'wrap'}}>{[{n:'قلادات',e:'✧'},{n:'أساور',e:'◌'},{n:'أطقم',e:'◇'}].map(c=><button key={c.n} onClick={()=>{setCategory(c.n);document.getElementById('shop')?.scrollIntoView({behavior:'smooth'})}} style={{background:'none',border:0}}><div className="category">{c.e}</div><p>{c.n}</p></button>)}</div></div></section>
   <section id="shop" className="section" style={{background:'#F6F0E6'}}><div className="container"><div style={{display:'flex',justifyContent:'space-between',alignItems:'end',gap:20,flexWrap:'wrap',marginBottom:30}}><div><p className="muted" style={{fontSize:12,letterSpacing:2}}>THE COLLECTION</p><h2 style={{fontSize:32,margin:'8px 0'}}>قطع مختارة لكِ</h2><p className="muted">تفاصيل أنيقة لكل يوم ومناسبة.</p></div><div style={{display:'flex',gap:8,flexWrap:'wrap'}}>{['الكل','قلادات','أساور','أطقم'].map(c=><button key={c} className="pill" onClick={()=>setCategory(c)} style={{background:category===c?'#5A1425':'transparent',color:category===c?'white':'#5A1425'}}>{c}</button>)}</div></div><div className="grid-products">{shown.map(p=><article className="product" key={p.id}><div style={{position:'relative'}}><img src={p.image} alt={p.name}/>{p.tag&&<span style={{position:'absolute',top:12,right:12,background:'#fff',padding:'6px 10px',fontSize:10}}>{p.tag}</span>}</div><div style={{padding:15}}><p className="muted" style={{fontSize:11,margin:'0 0 8px'}}>{p.category}</p><h3 style={{fontSize:14,fontWeight:500,margin:'0 0 12px'}}>{p.name}</h3><div style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}><b>{p.price} ر.س</b><button onClick={()=>add(p.id)} className="primary" style={{padding:'8px 12px',fontSize:12}}>أضيفي للسلة +</button></div></div></article>)}</div><p className="muted" style={{fontSize:11,marginTop:20}}>المنتجات والأسعار المعروضة تجريبية وقابلة للتعديل حسب بيانات المتجر الفعلية.</p></div></section>
   <section id="about" className="section"><div className="container" style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(280px,1fr))',gap:55,alignItems:'center'}}><img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?q=85&w=900&auto=format&fit=crop" alt="مجموعة إكسسوارات" style={{width:'100%',maxHeight:460,objectFit:'cover'}}/><div><p className="muted" style={{letterSpacing:2,fontSize:12}}>OUR STORY</p><h2 style={{fontSize:36,lineHeight:1.6}}>لأن جمالك<br/>يستحق الأناقة</h2><p style={{lineHeight:2,color:'#75645D'}}>في WILKS STORE نؤمن أن الأناقة تكمن في التفاصيل. نختار لكِ إكسسوارات تضيف لمستك الخاصة وترافقك في لحظاتك الجميلة.</p><a href="#shop" className="primary" style={{display:'inline-block',marginTop:15}}>اكتشفي المجموعة</a></div></div></section>
