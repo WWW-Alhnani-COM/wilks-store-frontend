@@ -26,6 +26,7 @@ export default function Home(){
   
   <section className="showcase-section" aria-label="فيديوهات المجوهرات">
    <div className="container">
+    <div className="jewelry-video-title">WILKS STORE</div>
     <div className="jewelry-video-card">
      <iframe
       key={videoIndex}
